@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#23658a">
+<title>小太阳，接住啦！ · 茉茉的画会动</title>
+<link rel="stylesheet" href="./styles.css">
+<link rel="icon" href="/assets/flower.svg"><link rel="stylesheet" href="/assets/signature.css"></head>
+<body>
+<canvas id="stage" aria-label="小太阳涂色画布。拖船航行，上滑跳跃，甩出星星，划开彩纸弹琴。"></canvas>
+<aside id="author">我是老A<a href="https://x.com/zhulin014" target="_blank" rel="noopener noreferrer" aria-label="X"><svg viewBox="0 0 24 24"><path d="M2 2h6.3l5.1 6.8L19.4 2H22l-7.5 8.5 8 11.5h-6.4l-5.6-7.8L3.7 22H1.1l8.2-9.4zm3.6 1.8 11.5 16.4H19L7.5 3.8Z"/></svg></a><a href="https://www.xiaohongshu.com/user/profile/5ca0cb8a00000000160214f5" target="_blank" rel="noopener noreferrer" aria-label="小红书"><svg viewBox="0 0 32 32"><rect fill="#f04753" width="32" height="32" rx="8"/><path d="M6 10v11H4.7M3 13l-1 5M8.6 13l1.1 5M14 10l-3 5h4l-4 4h4m-4 3 4-1M16 12h4m-2 0v9m-2 0h5m1-9h4q2 0 2 2v2m-7 0h8v4q0 2-2.5 1m-3-11v12m6-12v1" stroke="#fff" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.45"/></svg></a></aside><a id="toStory" href="/works/sun/" aria-label="回到作品页" title="回到作品页"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 5 5 14 14 23M6 14h18"/></svg></a><h1 id="logo"><span>小</span><span>太</span><span>阳</span>，接住啦！</h1>
+<div id="progress" hidden><div class="score"><span id="round"></span><span id="points"></span></div><div class="score"><span id="stars"></span><span id="combo"></span></div></div>
+<div id="tools">
+<button id="hold" class="circle" aria-label="暂停航行" hidden></button>
+<button id="light" class="circle" aria-label="换成星夜" title="换成星夜"></button>
+<button id="sound" class="circle" aria-label="关闭声音" title="关闭声音"></button>
+</div>
+<div id="panel">
+ <div id="hint" aria-live="polite">拖小船，上滑跳起，甩出星星</div>
+ <div id="looks" class="row" role="group" aria-label="整幅画换色" hidden>
+  <button id="original" aria-pressed="true">原色</button>
+  <button id="peach" aria-pressed="false">蜜桃</button>
+  <button id="lime" aria-pressed="false">青柠</button>
+  <button id="iris" aria-pressed="false">星夜</button>
+ </div>
+ <div class="row" id="paints" hidden><button id="undo" aria-label="撤销上一次涂色" title="撤销上一次涂色" hidden><svg viewBox="0 0 24 24"><path d="M8 5 3 10l5 5M3 10h11a6 6 0 1 1 0 12h-3"/></svg></button></div>
+ <div class="row" id="sailBar" hidden>
+  <button id="dock" aria-label="回到纸太阳"><svg viewBox="0 0 24 24"><path d="M4 10 12 3 20 10V21H15V14H9V21H4Z"/></svg>回家</button>
+  <div id="instruction" role="status"></div>
+  <button id="port" class="aqua" aria-label="向左开船"><svg viewBox="0 0 24 24"><path d="M12 5 5 12 12 19 M20 5 13 12 20 19"/></svg>向左</button>
+  <button id="starboard" class="aqua" aria-label="向右开船"><svg viewBox="0 0 24 24"><path d="M4 5 11 12 4 19 M12 5 19 12 12 19"/></svg>向右</button>
+  <button id="jump" class="gold"><svg viewBox="0 0 24 24"><path d="m5 11 7-7 7 7M5 20l7-7 7 7"/></svg><span>跳跃</span></button>
+ </div>
+ <div class="row" id="finish" hidden>
+  <button id="home">回家</button><button id="again" class="gold">再出海</button><button id="rush" class="aqua">追浪赛</button><button id="memory" class="coral">存合影</button>
+ </div>
+ <div id="mainBar" class="row">
+  <button id="paint" class="gold" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M17 3Q19 1 21 3Q23 5 21 7L11 17L6 12ZM6 12L3 20Q2.5 22 4 21L11 17M15 5L19 9M5 17L7 19"/></svg><span>涂颜色</span></button>
+  <button id="movie" class="coral"><svg viewBox="0 0 24 24"><path d="M6 4Q6 2 8 3L21 11Q23 12 21 13L8 21Q6 22 6 20Z" fill="currentColor" stroke="none"/></svg>看动画</button>
+  <button id="catch" class="aqua" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 2 15 8.5 22 9.3 17 14.5 18 22 12 18.5 5.5 22 7 14.5 2 9.3 9 8.5Z" fill="#fff5a5"/><path d="M10 12v.5m4-.5v.5"/></svg><span>开船接星</span></button>
+  <button id="photo" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="9" cy="9" r="2"/><path d="m4 18 5-5 3 3 4-5 5 5"/></svg>存作品</button>
+ </div>
+ <div class="row" id="filmBar" hidden>
+  <button class="circle" id="pause" aria-label="暂停"></button>
+  <div id="filmTrack" role="slider" tabindex="0" aria-label="动画进度" aria-valuemin="0" aria-valuemax="24" aria-valuenow="0"><div id="timeline"><i></i></div><span>0:24</span></div>
+  <button id="stop">返回</button>
+ </div>
+</div>
+<div id="album" role="dialog" aria-modal="true" aria-labelledby="album-title" hidden>
+ <section>
+  <header><h2 id="album-title">我的纸艺明信片</h2><button id="back" aria-label="返回画布"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header>
+  <img id="snap" alt="当前配色的纸太阳">
+  <div id="formats" role="group" aria-label="作品样式">
+   <button id="plain" aria-pressed="true">原画</button>
+   <button id="sunny" aria-pressed="false">晴天卡</button>
+   <button id="starry" aria-pressed="false">星光卡</button>
+  </div>
+  <div id="tip" role="status"></div>
+  <div class="row">
+   <button id="save" class="gold">存图片</button>
+   <button id="share" class="coral">分享</button>
+   <button id="edit" class="aqua" hidden>继续涂色</button>
+  </div>
+ </section>
+</div>
+<div id="loading">正在铺开彩纸…</div>
+<script defer src="./voyage.js"></script>
+<script defer src="./theatre.js"></script>
+
+<script defer src="./app.js"></script>
+</body></html>

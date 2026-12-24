@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>茉茉的画会动！</title>
+<meta name="description" content="茉茉负责画画，爸爸把画变成动画和小游戏。">
+<meta name="theme-color" content="#def3fb">
+<meta name="robots" content="noindex,noarchive">
+<meta property="og:title" content="茉茉的画会动！">
+<meta property="og:description" content="茉茉负责画画，爸爸把画变成动画和小游戏。">
+<meta property="og:image" content="https://momo.liuwa.xyz/assets/cover.jpg">
+<link rel="icon" type="image/svg+xml" href="/assets/flower.svg">
+<link rel="stylesheet" href="/assets/book.css">
+<link rel="stylesheet" href="/assets/signature.css">
+</head>
+<body class="home">
+<canvas id="world" aria-hidden="true"></canvas>
+
+<nav class="top" aria-label="画册工具">
+ <button class="tab" id="flip" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 28 28"><path d="M3 5q10-2 22-1l1 20-23 1Z" fill="#b5e7fb"/><path d="m3 20 7-8 7 6 4-4 5 4v6L3 25Z" fill="#92cf72"/><circle cx="19" cy="9" r="2.4" fill="#ffbc28" stroke="none"/></svg><span>看原画</span></button>
+ <button class="tab" id="sheets"><svg aria-hidden="true" viewBox="0 0 28 28"><path fill="#fffefa" d="M6 23 4 4 20 2l5 21Z"/><path fill="#f9d650" d="m9 17 11-12 4 4-11 12-6 1Z"/><path d="m10 17 3 4M18 8l4 4M22 3l2-1 3 3-2 3" fill="#ff9973"/></svg>涂色纸</button>
+</nav>
+<main class="gallery">
+ <header>
+  <h1><img src="/assets/title.svg" alt="茉茉的画会动！"></h1>
+  <p class="intro">茉茉负责画画，爸爸负责让画动起来<svg aria-hidden="true" viewBox="0 0 28 28"><path d="M14 8C3-6-6 11 14 25 35 10 23-5 14 8Z" fill="#ff8583"/></svg></p>
+ </header>
+ <section class="paintings" aria-label="互动作品">
+ <a class="frame sun" href="/works/sun/" aria-label="打开作品《小太阳，接住啦！》">
+  <i class="tape" aria-hidden="true"></i>
+  <div class="scene">
+ <img class="fallback" src="/assets/sun.jpg" alt="小太阳，接住啦！的彩色画面">
+ <canvas width="1100" height="728" data-art="sun" aria-hidden="true"></canvas>
+ <div class="paper"><img data-src="/picture/original.webp" alt="茉茉的彩纸拼贴原作"></div>
+</div>
+  <div class="label"><span class="num">01</span><h2>小太阳，接住啦！</h2><span class="arrow"><svg aria-hidden="true" viewBox="0 0 28 28"><path d="M4 14h20M15 5l10 9-10 9" stroke-width="3.4"/></svg></span></div>
+ </a>
+<a class="frame sky" href="/works/sky/" aria-label="打开作品《跳到云上去》">
+  <i class="tape" aria-hidden="true"></i>
+  <div class="scene">
+ <img class="fallback" src="/assets/sky.jpg" alt="跳到云上去的彩色画面">
+ <canvas width="1100" height="728" data-art="sky" aria-hidden="true"></canvas>
+ <div class="paper"><img data-src="/jump/assets/original.webp" alt="茉茉的水彩笔画原作"></div>
+</div>
+  <div class="label"><span class="num">02</span><h2>跳到云上去</h2><span class="arrow"><svg aria-hidden="true" viewBox="0 0 28 28"><path d="M4 14h20M15 5l10 9-10 9" stroke-width="3.4"/></svg></span></div>
+ </a>
+ </section>
+</main>
+<dialog id="shelf" aria-label="下载涂色纸">
+ <button class="close tab" aria-label="关闭"><svg aria-hidden="true" viewBox="0 0 28 28"><path d="m6 6 16 16M22 6 6 22" stroke-width="3.3"/></svg></button><h2>茉茉的涂色纸</h2><p>选一张，打印出来一起画。</p>
+ <div class="prints"><a class="sun" href="/picture/colorpage.png" download="小太阳，接住啦！-涂色纸.png">
+ <img data-src="/picture/colorpage.png" alt=""><span><svg aria-hidden="true" viewBox="0 0 28 28"><path d="M14 2v16m-7-7 7 7 7-7M3 18v7h22v-7" stroke-width="2.8"/></svg>小太阳，接住啦！</span></a><a class="sky" href="/jump/assets/colorpage.png" download="跳到云上去-涂色纸.png">
+ <img data-src="/jump/assets/colorpage.png" alt=""><span><svg aria-hidden="true" viewBox="0 0 28 28"><path d="M14 2v16m-7-7 7 7 7-7M3 18v7h22v-7" stroke-width="2.8"/></svg>跳到云上去</span></a></div>
+</dialog>
+<aside id="author">我是老A<a href="https://x.com/zhulin014" target="_blank" rel="noopener noreferrer" aria-label="X"><svg viewBox="0 0 24 24"><path d="M2 2h6.3l5.1 6.8L19.4 2H22l-7.5 8.5 8 11.5h-6.4l-5.6-7.8L3.7 22H1.1l8.2-9.4zm3.6 1.8 11.5 16.4H19L7.5 3.8Z"/></svg></a><a href="https://www.xiaohongshu.com/user/profile/5ca0cb8a00000000160214f5" target="_blank" rel="noopener noreferrer" aria-label="小红书"><svg viewBox="0 0 32 32"><rect fill="#f04753" width="32" height="32" rx="8"/><path d="M6 10v11H4.7M3 13l-1 5M8.6 13l1.1 5M14 10l-3 5h4l-4 4h4m-4 3 4-1M16 12h4m-2 0v9m-2 0h5m1-9h4q2 0 2 2v2m-7 0h8v4q0 2-2.5 1m-3-11v12m6-12v1" stroke="#fff" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.45"/></svg></a></aside>
+<script src="/assets/world.js"></script>
+<script src="/assets/book.js"></script>
+<script defer src="/picture/voyage.js"></script>
+<script defer src="/picture/theatre.js"></script>
+<script defer src="/jump/art.js"></script>
+<script defer src="/assets/covers.js"></script>
+</body>
+</html>

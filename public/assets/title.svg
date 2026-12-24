@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 772 174" role="img" aria-label="茉茉的画会动！">
+ <defs>
+  <path id="mo" d="M7 16Q42 12 85 14M26 4l2 21M64 3l-3 22M11 42Q43 38 79 40M19 60Q40 57 72 58M45 29l1 62M43 59Q26 78 5 84M50 60Q65 76 86 80"/>
+  <path id="de" d="M21 5l-6 15M4 25Q16 20 36 21L35 79 5 83Z M6 51l26-3M60 4Q56 24 44 36M55 23Q68 20 85 21Q87 58 81 82Q79 93 61 87M52 49l12 13"/>
+  <path id="hua" d="M3 8Q44 5 88 8M23 28Q43 24 67 26L66 64 22 66Z M44 28l1 35 M24 46l40-1 M5 28Q4 58 5 86Q47 81 86 84L86 28"/>
+  <path id="hui" d="M3 39Q22 31 44 5Q62 24 88 33 M28 39l34-2M9 58Q49 54 81 55M38 57Q29 72 17 86L72 81M61 69l15 19"/>
+  <path id="dong" d="M10 13l25-2M4 37l38-2M21 38Q17 56 5 73L35 68 M30 56l10 20M49 27l37-3Q87 61 82 80Q80 90 67 85M63 4Q63 60 45 86"/>
+  <path id="bang" d="M6 3L4 53M4 82v1"/>
+  <g id="m1" transform="translate(42 45) rotate(-8 45 48)"><use xlink:href="#mo"/></g>
+  <g id="m2" transform="translate(150 31) rotate(3 45 48)"><use xlink:href="#mo"/></g>
+  <g id="m3" transform="translate(258 41) scale(.91) rotate(-5 45 48)"><use xlink:href="#de"/></g>
+  <g id="m4" transform="translate(361 25) rotate(3 45 48)"><use xlink:href="#hua"/></g>
+  <g id="m5" transform="translate(466 37) rotate(-5 45 48)"><use xlink:href="#hui"/></g>
+  <g id="m6" transform="translate(577 40) rotate(6 45 48)"><use xlink:href="#dong"/></g>
+  <g id="m7" transform="translate(697 43) rotate(13 5 48)"><use xlink:href="#bang"/></g>
+  <g id="word"><use xlink:href="#m1"/><use xlink:href="#m2"/><use xlink:href="#m3"/><use xlink:href="#m4"/><use xlink:href="#m5"/><use xlink:href="#m6"/><use xlink:href="#m7"/></g>
+  <g id="colours"><use stroke="#fe6259" xlink:href="#m1"/><use stroke="#f49b19" xlink:href="#m2"/><use stroke="#26b590" xlink:href="#m3"/><use stroke="#289ee5" xlink:href="#m4"/><use stroke="#9874d7" xlink:href="#m5"/><use stroke="#fa647d" xlink:href="#m6"/><use stroke="#ffac0d" xlink:href="#m7" stroke-width="20"/></g>
+ </defs>
+ <g fill="none" stroke-width="26" stroke-linejoin="round" stroke-linecap="round">
+  <use xlink:href="#word" stroke="#476581" stroke-width="34" transform="translate(0 7)"/>
+  <use xlink:href="#word" stroke="#fffdf0" stroke-width="34"/>
+  <use xlink:href="#word" stroke="#bc573a" stroke-opacity=".2" stroke-width="15" transform="translate(0 3)"/>
+  <use xlink:href="#colours" transform="translate(0 3)" stroke-width="13.9" opacity=".96"/>
+  <use xlink:href="#word" stroke="#45313f" stroke-width="14" opacity=".18" transform="translate(0 3)"/>
+  <use xlink:href="#colours" stroke-width="13.6"/>
+  <use xlink:href="#word" stroke="#fffbc1" stroke-width="2.7" opacity=".24" transform="translate(-2 -3)"/>
+  <path d="m21 22 8 12M6 38l14 7m711 4 14-18m-10 31 24-7" stroke="#ffac0d" stroke-width="7"/>
+ </g>
+</svg>
