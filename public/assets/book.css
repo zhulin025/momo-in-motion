@@ -151,5 +151,5 @@ dialog p{font-size:16px;color:#627182}
 #view{position:absolute;inset:0;z-index:1;outline-offset:-4px;width:100%}
 .originals #view{cursor:zoom-in}
 #full{padding:8px;width:fit-content;border-radius:20px}
-#full img{width:auto;max-width:85vw;max-height:84svh;border-radius:11px;user-select:auto}
+#full img{width:min(85vw,63svh);aspect-ratio:3/4;max-width:85vw;max-height:84svh;border-radius:11px;user-select:auto}
 @media(min-width:761px) and (max-aspect-ratio:1/1){.gallery{--size:42.5vw}.gallery h1{width:65vw}.gallery header{margin-bottom:6.4vh}}

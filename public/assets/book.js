@@ -8,7 +8,6 @@
     }
   }
   function toggleOriginals(on) {
-    if (on) loadPictures($('main'))
     document.body.classList.toggle('originals',on)
     flip.setAttribute('aria-pressed',String(on))
     if($('#view'))$('#view').setAttribute('aria-label',on?'放大原画':'打开小游戏')
